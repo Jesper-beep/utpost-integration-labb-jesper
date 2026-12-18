@@ -46,10 +46,21 @@ npm run dev:client                    # Vue-klienten på :3001 med hot reload, /
     npm run format:check      # Prettier – bara kontroll, ändrar inget
     npm run codegen           # typer ur GraphQL-schemat → client/src/gql/ (körs av typecheck)
     npm run typecheck         # codegen + vue-tsc i client/ + tsc i api/ – kedjan schema → fråga → vy kontrolleras här
-    npm test                  # Vitest, en gång, avslutar
+    npm test                  # Vitest, en gång, avslutar (klientens tester)
+    npm run test:api          # M5: API:ets integrationstester mot riktig databas (databaserna igång, seed + migrate:logs)
     npm run build             # vite build av client/
     npm run mongo:smoke [id]  # skriver en tur ur Postgres som ett dokument i MongoDB och läser tillbaka
     npm run migrate:logs      # alla turer med mätpunkter → MongoDB, med kontroll av antalet (M5)
+
+## M5 – Skriv ner längs vägen
+
+| Rad | Vad | Värde |
+|---|---|---|
+| 1 | Databasfrågor för `query Turer` (50 turer + vem som gick) | **2** (i M4: 51) |
+| 2 | API:ets integrationstester och tid | **6 tester**, ~0,8 s hela körningen (51 ms för själva testerna) |
+| 3 | Med DataLoader bortkopplad i `Tour.user` | **51** databasfrågor – `AssertionError: expected 51 to be less than or equal to 2`, `Tests 1 failed \| 5 passed (6)` |
+| 4 | Jobbet Integration i pipelinen (PR / main) | _fylls i efter första körningen_ |
+| 5 | Ruleset på `main` | _fylls i när rulesetet är aktivt_ |
 
 ## Images
 

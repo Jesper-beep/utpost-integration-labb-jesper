@@ -59,8 +59,8 @@ npm run dev:client                    # Vue-klienten på :3001 med hot reload, /
 | 1 | Databasfrågor för `query Turer` (50 turer + vem som gick) | **2** (i M4: 51) |
 | 2 | API:ets integrationstester och tid | **6 tester**, ~0,8 s hela körningen (51 ms för själva testerna) |
 | 3 | Med DataLoader bortkopplad i `Tour.user` | **51** databasfrågor – `AssertionError: expected 51 to be less than or equal to 2`, `Tests 1 failed \| 5 passed (6)` |
-| 4 | Jobbet Integration i pipelinen (PR / main) | _fylls i efter första körningen_ |
-| 5 | Ruleset på `main` | _fylls i när rulesetet är aktivt_ |
+| 4 | Jobbet Integration i pipelinen (PR / main) | **1m14s** på PR #1, **1m12s** på main – [körningen på main](https://github.com/Jesper-beep/utpost-integration-labb-jesper/actions/runs/50292975479) |
+| 5 | Ruleset på `main` | **Aktivt**: kräver PR och fyra checks – Kvalitet, Bygg, Integration, Image (GitHub Actions) |
 
 ## Images
 
